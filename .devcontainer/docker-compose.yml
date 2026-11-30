@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   app:
-    image: ://microsoft.com
+    image: mcr.microsoft.com/devcontainers/javascript-node:20
     volumes:
       - ..:/workspaces/coursework:cached
     command: sleep infinity
