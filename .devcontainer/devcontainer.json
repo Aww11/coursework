@@ -1,0 +1,23 @@
+{
+  "name": "Secure Messenger Dev",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/coursework",
+  "forwardPorts":[3000, 5173, 8080],
+  "portsAttributes": {
+    "3000": {
+      "label": "Frontend (CRA)",
+      "onAutoForward": "openBrowser"
+    },
+    "5173": {
+      "label": "Frontend (Vite)",
+      "onAutoForward": "openBrowser"
+    },
+    "8080": {
+      "label": "Backend API",
+      "visibility": "public"
+    }
+  },
+  "postCreateCommand": "cd server && npm install && cd ../client && npm install",
+  "postStartCommand": "nohup bash -c 'cd server && npm start' > server.log 2>&1 & nohup bash -c 'cd client && npm start' > client.log 2>&1 &"
+}
