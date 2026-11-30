@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  app:
+    image: ://microsoft.com
+    volumes:
+      - ..:/workspaces/coursework:cached
+    command: sleep infinity
+    network_mode: service:mongodb
+
+  mongodb:
+    image: mongo:7.0
+    restart: unless-stopped
+    volumes:
+      - mongodb-data:/data/db
+
+volumes:
+  mongodb-data:
